@@ -78,24 +78,25 @@ if __name__ == "__main__":
         print('Moving output from previous repeat')
         move_repeated_output(options)
 
-
     # Do we need to submit more jobs?
     if not options.finished:
 
-        print('Submitting next MITgcm segment')
-        mit_id = submit_job(options, 'run_mitgcm.sh', input_var=['MIT_DIR='+options.mit_case_dir,'ACC='+options.budget_code])
-        afterok = [mit_id]
-        print('Submitted with job ID ' + str(mit_id))
-
-        # Do we also need to submit Ua job?
-        if not options.spinup:
-            print('Submitting next Ua segment')
+        if options.spinup:
+            print('Submitting next MITgcm segment')
+            job_id = submit_job(options, 'run_mitgcm.sh',
+                                input_var=['MIT_DIR='+options.mit_case_dir,
+                                           'ACC='+options.budget_code])
+        else:
+            print('Submitting next Ua+MITgcm segment')
             if options.ua_option == 'compiled':
-                ua_id = submit_job(options, 'run_ua.sh', input_var=['UA_DIR='+options.ua_exe_dir,'ACC='+options.budget_code])
+                job_id = submit_job(options, 'run_uamitgcm.sh',
+                                    input_var=['MIT_DIR='+options.mit_case_dir,
+                                               'UA_DIR='+options.ua_exe_dir,
+                                               'ACC='+options.budget_code])
             elif options.ua_option == 'matlab':
                 # TODO
                 pass
-            afterok.append(ua_id)
-            print('Submitted with job ID ' + str(ua_id))
+        afterok = [job_id]
+        print('Submitted with job ID ' + str(job_id)) 
 
     print('Coupling successfully completed')

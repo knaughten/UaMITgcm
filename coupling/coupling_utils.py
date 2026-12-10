@@ -338,7 +338,9 @@ def submit_job (options, sbatch_script, input_var=None, afterok=None):
     command += ' -A ' + options.budget_code
     # Specify job name
     jobname = options.expt_name
-    if 'mitgcm' in sbatch_script:
+    if 'uamitgcm' in sbatch_script:
+        jobname += 'io'
+    elif 'mitgcm' in sbatch_script:
         jobname += 'o'
     elif 'ua' in sbatch_script:
         jobname += 'i'

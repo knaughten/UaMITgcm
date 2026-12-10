@@ -3,6 +3,7 @@
 *.sh.o*
 *.png
 *.bak
+cases/
 example/MISOMIP_999/Ua
 example/MISOMIP_999/coupler_stdout
 example/MISOMIP_999/jobs.log
